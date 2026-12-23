@@ -117,9 +117,15 @@ impl Default for InputSlot {
     }
 }
 
+/// How much footage is kept unless the operator says otherwise: a protest or
+/// a discussion can need a lift minutes after it. Four 1080p30 cameras at
+/// this length fit a computer with 16 GB; one with less memory keeps less
+/// ([`recorder::buffer_limit_per_input`]).
+const DEFAULT_SECONDS: f64 = 180.0;
+
 impl Default for BufferConfig {
     fn default() -> Self {
-        BufferConfig { seconds: 60.0, jpeg_quality: 85 }
+        BufferConfig { seconds: DEFAULT_SECONDS, jpeg_quality: 85 }
     }
 }
 
@@ -154,7 +160,7 @@ impl Config {
             s.offset_ms = s.offset_ms.clamp(0, 5000);
         }
         let b = &mut self.buffer;
-        b.seconds = finite_or(b.seconds, 60.0).clamp(*SECONDS_RANGE.start(), *SECONDS_RANGE.end());
+        b.seconds = finite_or(b.seconds, DEFAULT_SECONDS).clamp(*SECONDS_RANGE.start(), *SECONDS_RANGE.end());
         b.jpeg_quality = b.jpeg_quality.clamp(*QUALITY_RANGE.start(), *QUALITY_RANGE.end());
         let c = &mut self.controls;
         c.back_seconds = finite_or(c.back_seconds, 5.0).clamp(*BACK_RANGE.start(), *BACK_RANGE.end());
@@ -297,6 +303,27 @@ mod tests {
         assert_eq!(c.inputs.len(), MAX_INPUTS);
         assert!(c.inputs[0].enabled);
         assert!(parse("buffer = 3").is_err());
+    }
+
+    #[test]
+    fn the_default_length_fits_four_cameras_into_16_gb() {
+        let c = Config::default();
+        assert_eq!(c.window(), Duration::from_secs(180));
+        let cache = playback::EngineConfig::default().cache_bytes_per_input;
+        let bytes_per_pixel = recorder::RecorderConfig::default().bytes_per_pixel;
+        let needed = buffer::capacity_for(1920, 1080, 30.0, c.recorded_window(), bytes_per_pixel);
+        let limit = |gb: u64| recorder::buffer_limit_per_input(Some(gb << 30), 4, cache);
+        assert!(needed <= limit(16), "{needed} bytes per camera, a 16 GB computer spares {}", limit(16));
+        // The manual says that 8 GB hold about a minute.
+        let seconds_in_8_gb = c.recorded_window().as_secs_f64() * limit(8) as f64 / needed as f64;
+        assert!((60.0..75.0).contains(&seconds_in_8_gb), "{seconds_in_8_gb:.0} s");
+    }
+
+    #[test]
+    fn a_saved_length_is_kept() {
+        // Files saved with the earlier default of one minute stay as they are.
+        assert_eq!(parse("[buffer]\nseconds = 60.0\n").unwrap().buffer.seconds, 60.0);
+        assert_eq!(parse("[buffer]\njpeg_quality = 85\n").unwrap().buffer.seconds, DEFAULT_SECONDS);
     }
 
     #[test]

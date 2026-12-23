@@ -1228,7 +1228,7 @@ mod tests {
         assert_eq!(live.inputs[0].source, "A");
         assert_eq!(live.inputs[0].label, "Front");
         assert_eq!(live.inputs[0].offset_ms, 120, "sync offsets apply at once");
-        assert_eq!(live.buffer.seconds, 60.0);
+        assert_eq!(live.buffer.seconds, running.buffer.seconds);
         assert_eq!(live.controls.back_seconds, 10.0);
     }
 }

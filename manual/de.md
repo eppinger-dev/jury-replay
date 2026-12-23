@@ -33,7 +33,7 @@ Die Anleitung hat zwei Teile:
   der Wiederholung läuft außerdem ein gelber Rahmen um die Kameras.
   Rechts in dieser Zeile ist das kleine Zahnrad für die Einstellungen.
 - **Darunter:** die Zeitleiste über die ganze Breite. Rechts ist *jetzt*,
-  links die älteste Aufnahme, die noch da ist (standardmäßig eine Minute).
+  links die älteste Aufnahme, die noch da ist (standardmäßig drei Minuten).
 - **Unten:** fünf große Knöpfe. Die kleine Beschriftung darunter ist die
   zugehörige Taste.
 
@@ -71,7 +71,7 @@ und die Knöpfe wechseln genau in diesem Moment.
 Holt die Wiedergabe die Gegenwart ein, wechselt sie von selbst zu **Live**.
 Das passiert auch, wenn ein Bild so lange angehalten bleibt, dass seine
 Aufnahmen aus der Aufzeichnung fallen (mit den Standardeinstellungen nach
-etwa einer Minute).
+etwa drei Minuten).
 
 ![Eine Kamera vergrößert in der Wiederholung](images/enlarged-de.jpg)
 
@@ -258,15 +258,17 @@ einmal gefragt.
 ### Puffer
 
 - **Pufferlänge:** wie weit die Jury zurückgehen kann (10 bis 600 s,
-  Standard 60 s).
+  Standard 180 s, also drei Minuten).
 - **JPEG-Qualität:** Bildqualität der Aufnahme (50–95). 85 ist der
   getestete Standardwert; höher braucht mehr Speicher.
 - **Speicherbedarf (geschätzt):** wie viel Arbeitsspeicher der Puffer
   braucht, pro Kamera und insgesamt, verglichen mit dem Speicher dieses
-  Computers. Der Puffer jeder Kamera ist auf das begrenzt, was der Computer
-  übrig hat. Rot heißt: Diese Grenze ist erreicht, der Puffer hält weniger
-  als die eingestellte Länge. Dann einen kürzeren Puffer oder eine
-  geringere Qualität wählen.
+  Computers. Vier 1080p-Kameras mit 30 Bildern pro Sekunde brauchen bei der
+  Standardlänge etwa 7 GB, der Computer sollte also 16 GB haben. Der Puffer
+  jeder Kamera ist auf das begrenzt, was der Computer übrig hat. Rot heißt:
+  Diese Grenze ist erreicht, der Puffer hält weniger als die eingestellte
+  Länge (mit diesen vier Kameras bei 8 GB etwa eine Minute). Dann einen
+  kürzeren Puffer oder eine geringere Qualität wählen.
 
 Auch diese Änderungen starten beim Übernehmen die Aufnahme neu.
 
