@@ -8,13 +8,15 @@
 //! filled), no stalls, no drops, no restarts, cameras stay in sync, every
 //! action shows the right frames quickly, and the buffer holds its window.
 //!
-//! Usage: jr-soak [SOURCES] [--hours 8 | --minutes M] [--window 60]
+//! Usage: jr-soak [SOURCES] [--hours 8 | --minutes M] [--window 180]
 //!                [--every 60] [--csv soak.csv] [--shared-machine]
 //! SOURCES (default: 4 synthetic 1080p30 cameras):
 //!   --ndi "HOST (Name)"     an NDI source by name (repeat, up to 4)
 //!   --ndi-auto [FILTER]     the first four NDI sources found
 //!   --synthetic N           N synthetic cameras
 //!   --size WxH              their picture size (default 1920x1080)
+//! --window: seconds of footage to keep (default: the app's), within the
+//!   memory the app would use on this computer.
 //! --every: seconds between report lines (and between "lifts").
 //! --shared-machine: for a computer that isn't up to a meet, like a CI
 //!   runner. Checks what must hold however fast it is (memory levels off,
@@ -231,7 +233,7 @@ fn main() {
     let mut ndi_auto: Option<String> = None;
     let mut synthetic = 4usize;
     let mut run = Duration::from_secs(8 * 3600);
-    let mut window = 60u64;
+    let mut window = 180u64;
     let mut every = 60u64;
     let mut csv_path = "soak.csv".to_owned();
     let mut size = (1920usize, 1080usize);
@@ -294,7 +296,13 @@ fn main() {
         println!("input: {}", i.label);
     }
     let n = inputs.len();
-    let cfg = RecorderConfig { window: Duration::from_secs(window), ..Default::default() };
+    // Limited like the app's buffers (crates/app/src/pipeline.rs).
+    let cache = EngineConfig::default().cache_bytes_per_input;
+    let cfg = RecorderConfig {
+        window: Duration::from_secs(window),
+        max_bytes_per_input: recorder::buffer_limit_per_input(recorder::physical_memory_bytes(), n, cache),
+        ..Default::default()
+    };
     let rec = Recorder::start(&cfg, inputs, ndi.as_ref()).unwrap_or_else(|e| usage(&e));
     let rings: Vec<Arc<Ring>> = rec.inputs.iter().map(|i| i.ring.clone()).collect();
     let e = Engine::new(rec.inputs.iter().map(EngineInput::from).collect(), EngineConfig::default(), Arc::new(|| {}));
