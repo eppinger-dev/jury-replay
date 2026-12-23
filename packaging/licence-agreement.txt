@@ -11,7 +11,7 @@ don't agree, don't install or use it.
 Jury Replay itself is free software under the MIT licence: you may use,
 copy, change and pass it on, also for money, as long as the copyright
 notice and the licence go along. The full licence text and the source
-code: https://github.com/lars250698/jury-replay
+code: https://github.com/eppinger-dev/jury-replay
 
 The NDI software included with Jury Replay is not covered by the MIT
 licence; section 3 applies to it. Other open-source software included

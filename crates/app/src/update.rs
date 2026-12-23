@@ -27,7 +27,7 @@ use crate::log;
 
 /// The newest published release's manifest. Drafts don't count, so a release
 /// reaches the venues only once it is published on GitHub.
-const ENDPOINT: &str = "https://github.com/lars250698/jury-replay/releases/latest/download/latest.json";
+const ENDPOINT: &str = "https://github.com/eppinger-dev/jury-replay/releases/latest/download/latest.json";
 /// For testing against a local manifest.
 const ENDPOINT_ENV: &str = "JURY_REPLAY_UPDATE_URL";
 /// Public half of the update signing key (see packaging/README.md). Empty:

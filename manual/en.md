@@ -104,7 +104,7 @@ settings).
 ### Installing
 
 Download the installer for your system from the project's **Releases**
-page on GitHub (github.com/lars250698/jury-replay/releases) and install it.
+page on GitHub (github.com/eppinger-dev/jury-replay/releases) and install it.
 NDI comes with Jury Replay; nothing else needs to be installed.
 
 - **macOS:** open the `.dmg` and drag *Jury Replay* to *Applications*.

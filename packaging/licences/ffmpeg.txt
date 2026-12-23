@@ -17,5 +17,5 @@ version 3, also below). FFmpeg is a trademark of Fabrice Bellard.
 
 The source code of these libraries is available from ffmpeg.org,
 github.com/Haivision/srt, github.com/Mbed-TLS/mbedtls and openssl.org.
-Jury Replay's own source code is at github.com/lars250698/jury-replay, so
+Jury Replay's own source code is at github.com/eppinger-dev/jury-replay, so
 you can rebuild it with a modified FFmpeg, as the LGPL allows.
