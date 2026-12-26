@@ -31,8 +31,8 @@ This manual has two parts:
   in slow motion*. In replay an amber frame also runs round the cameras.
   On the right of this row is the small gear for the settings.
 - **Below that:** the timeline, across the whole width. The right end is
-  *now*, the left end is the oldest footage that is kept (by default one
-  minute).
+  *now*, the left end is the oldest footage that is kept (by default three
+  minutes).
 - **Bottom:** five large buttons. The small label under each one is its key.
 
 ### The five buttons
@@ -67,8 +67,8 @@ it plays on (or goes back to live), and the buttons change at that moment.
 
 When playback catches up with the present, it goes back to **Live** by
 itself. The same happens if a picture stays paused so long that its
-footage drops out of the recording (after about a minute with the standard
-settings).
+footage drops out of the recording (after about three minutes with the
+standard settings).
 
 ![One camera enlarged in replay](images/enlarged.jpg)
 
@@ -237,14 +237,16 @@ again.
 ### Buffer
 
 - **Buffer length:** how far back the jury can go (10 to 600 s, default
-  60 s).
+  180 s: three minutes).
 - **JPEG quality:** picture quality of the recording (50–95). 85 is the
   tested default; higher uses more memory.
 - **Memory estimate:** how much RAM the buffer will take, per camera and in
-  total, compared with the memory of this computer. Each camera's buffer is
-  limited to what the computer can spare. Red means that limit is reached:
-  the buffer will hold less than the length you set. Choose a shorter buffer
-  or a lower quality.
+  total, compared with the memory of this computer. Four 1080p cameras at 30
+  frames per second take about 7 GB at the default length, so the computer
+  should have 16 GB. Each camera's buffer is limited to what the computer can
+  spare. Red means that limit is reached: the buffer will hold less than the
+  length you set (with these four cameras on 8 GB, about one minute). Choose
+  a shorter buffer or a lower quality.
 
 Changes here also restart recording when applied.
 

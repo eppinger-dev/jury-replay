@@ -152,9 +152,10 @@ fn the_wheel_steps_frames() {
 fn the_timeline_jumps_to_where_it_is_clicked() {
     let mut app = short_jumps(4);
     let r = app.rect_of(i18n::tr("Timeline"));
-    // The track spans the buffer length (60 s), inset by 8 points.
+    // The track spans the buffer length, inset by 8 points.
+    let length = app.state().config.window().as_secs_f32();
     let (x0, x1) = (r.left() + 8.0, r.right() - 8.0);
-    let x = x1 - (x1 - x0) * 2.0 / 60.0;
+    let x = x1 - (x1 - x0) * 2.0 / length;
     // 2 s before the moment of the click, which lies between these two.
     app.step();
     let before = now_us();
@@ -162,7 +163,7 @@ fn the_timeline_jumps_to_where_it_is_clicked() {
     let after = now_us();
     assert_eq!(app.mode(), Mode::Paused);
     let p = position(&mut app);
-    // A point on the track is about 30 ms: a little leeway either side.
+    // A point on the track is about 100 ms: a little leeway either side.
     assert!((before - 2 * SECOND - 300_000..=after - 2 * SECOND + 300_000).contains(&p), "clicked 2 s back, got {} ms before the click", (before - p) / 1000);
 }
 

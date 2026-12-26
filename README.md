@@ -44,7 +44,7 @@ settings.
 - All cameras stay in sync, also in slow motion and while scrubbing; a
   per-camera offset lines up cameras with different delays.
 - The recording lives in memory only (a ring buffer of the most recent
-  footage, one minute by default); nothing is written to disk.
+  footage, three minutes by default); nothing is written to disk.
 - Built to run unattended for a whole meet: keeps the screen awake,
   reconnects lost cameras by itself and restarts after a crash.
 - English and German.
@@ -54,7 +54,8 @@ settings.
 
 Installers for macOS (Apple Silicon, macOS 13 or later) and Windows (64-bit)
 are on the [Releases](../../releases) page. NDI comes with the app; nothing
-else needs to be installed.
+else needs to be installed. For four 1080p cameras the computer should have
+16 GB of memory; with less, the recording doesn't reach back as far.
 
 The manual explains everything from installing to troubleshooting:
 [English](manual/en.md) · [Deutsch](manual/de.md).
